@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rikkeipay-prompt-registry
+
+# RikkeiPay Centralized Prompt Registry Configuration
+rikkeipay:
+  langfuse:
+    host: "http://localhost:3000"
+    public-key: "pk-lf-1234567890"
+    secret-key: "sk-lf-0987654321"
+    cache-ttl-seconds: 60
+    prompt-label: "production"
+    timeout-ms: 3000
+
+logging:
+  level:
+    root: INFO
+    com.rikkeipay: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

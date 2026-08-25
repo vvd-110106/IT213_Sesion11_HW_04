@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rikkeipay.service.PromptRegistryServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-08-25T09:32:36.395Z" hostname="DESKTOP-EA8PC6A" time="1.496">
+  <properties/>
+  <testcase name="Tầng 2: Should hit cache on second invocation and avoid calling Langfuse Client" classname="com.rikkeipay.service.PromptRegistryServiceTest" time="1.461"/>
+  <testcase name="Tầng 3: Should use DEFAULT_FALLBACK_PROMPT when Langfuse server throws exception" classname="com.rikkeipay.service.PromptRegistryServiceTest" time="0.009"/>
+  <testcase name="Tầng 4: Should correctly replace {{variable}} placeholders" classname="com.rikkeipay.service.PromptRegistryServiceTest" time="0.002"/>
+  <system-out><![CDATA[16:32:37.816 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [CACHE MISS] Prompt 'banking_transfer_prompt' not in cache. Fetching from Langfuse Remote Registry...
+16:32:37.837 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [REMOTE FETCH SUCCESS] Prompt 'banking_transfer_prompt' fetched from Langfuse Server in 10 ms (Label: 'production'). Updating cache with TTL 60s.
+16:32:37.840 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [PROMPT RESOLVED] Prompt Name: 'banking_transfer_prompt' | Total Processing Latency: 24 ms
+16:32:37.855 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [CACHE HIT] Prompt 'banking_transfer_prompt' loaded from In-Memory Cache (TTL remaining: 59s). Latency ~0ms.
+16:32:37.856 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [PROMPT RESOLVED] Prompt Name: 'banking_transfer_prompt' | Total Processing Latency: 0 ms
+16:32:37.885 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [CACHE MISS] Prompt 'banking_transfer_prompt' not in cache. Fetching from Langfuse Remote Registry...
+16:32:37.886 [Test worker] WARN com.rikkeipay.service.PromptRegistryService -- [DEFENSIVE FALLBACK ACTIVATED] Unable to fetch prompt 'banking_transfer_prompt' from Langfuse Server (Cause: Connection refused: Langfuse server offline). Fallback to DEFAULT_FALLBACK_PROMPT.
+16:32:37.886 [Test worker] INFO com.rikkeipay.service.PromptRegistryService -- [PROMPT RESOLVED] Prompt Name: 'banking_transfer_prompt' | Total Processing Latency: 1 ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
